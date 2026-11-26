@@ -15,9 +15,9 @@
   <section class="mt-10" aria-labelledby="reviews-heading">
     <h2 id="reviews-heading" class="font-bold text-2xl">Reviews</h2>
 
-    <div id="reviews" class="divide-y divide-black">
-      <% if @drink.reviews.any? %>
-        <%= render @drink.reviews %>
+    <div id="reviews">
+      <% if @reviews.present? %>
+        <%= render @reviews %>
       <% else %>
         <p class="my-5 text-gray-500">No reviews for this drink yet.</p>
       <% end %>

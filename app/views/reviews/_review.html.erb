@@ -1,4 +1,4 @@
-<div id="<%= dom_id review %>" class="w-full sm:w-auto my-5 space-y-5">
+<div id="<%= dom_id review %>" class="w-full sm:w-auto my-5 space-y-3 rounded-lg border border-gray-300 p-4">
   <div>
     <strong class="font-medium">Comment:</strong>
     <%= review.comment %>
@@ -12,4 +12,13 @@
       <span role="img" aria-label="<%= rating %> out of 5 stars"><%= "★" * rating + "☆" * (5 - rating) %></span>
     <% end %>
   </div>
+  <div>
+    <strong class="font-medium">Author:</strong>
+    <%= review.author.email_address.split("@", 2).first.capitalize %>
+  </div>
+  <% if local_assigns.fetch(:show_link, true) %>
+    <div>
+      <%= link_to "Show review", drink_review_path(review.drink_id, review), class: "w-full sm:w-auto text-center rounded-md px-3.5 py-2.5 bg-gray-100 hover:bg-gray-50 inline-block font-medium" %>
+    </div>
+  <% end %>
 </div>

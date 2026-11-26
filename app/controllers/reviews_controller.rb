@@ -1,28 +1,23 @@
 class ReviewsController < ApplicationController
-  before_action :set_drink, only: %i[ new create ]
+  before_action :set_drink
   before_action :set_review, only: %i[ show edit update destroy ]
 
-  # GET /reviews
-  def index
-    @reviews = Review.all
-  end
-
-  # GET /reviews/1
+  # GET /drinks/:drink_id/reviews/:id
   def show
   end
 
-  # GET /reviews/new
+  # GET /drinks/:drink_id/reviews/new
   def new
     @review = @drink.reviews.build
   end
 
-  # GET /reviews/1/edit
+  # GET /drinks/:drink_id/reviews/:id/edit
   def edit
   end
 
-  # POST /reviews
+  # POST /drinks/:drink_id/reviews
   def create
-    @review = @drink.reviews.build(review_params.except(:drink_id))
+    @review = @drink.reviews.build(review_params)
     @review.author = Current.user
 
     if @review.save
@@ -32,19 +27,19 @@ class ReviewsController < ApplicationController
     end
   end
 
-  # PATCH/PUT /reviews/1
+  # PATCH/PUT /drinks/:drink_id/reviews/:id
   def update
     if @review.update(review_params)
-      redirect_to @review, notice: "Review was successfully updated.", status: :see_other
+      redirect_to [@drink, @review], notice: "Review was successfully updated.", status: :see_other
     else
       render :edit, status: :unprocessable_content
     end
   end
 
-  # DELETE /reviews/1
+  # DELETE /drinks/:drink_id/reviews/:id
   def destroy
     @review.destroy!
-    redirect_to reviews_path, notice: "Review was successfully destroyed.", status: :see_other
+    redirect_to @drink, notice: "Review was successfully destroyed.", status: :see_other
   end
 
   private
@@ -54,11 +49,11 @@ class ReviewsController < ApplicationController
 
     # Use callbacks to share common setup or constraints between actions.
     def set_review
-      @review = Review.find(params.expect(:id))
+      @review = @drink.reviews.find(params.expect(:id))
     end
 
     # Only allow a list of trusted parameters through.
     def review_params
-      params.expect(review: [ :comment, :rating, :drink_id ])
+      params.expect(review: [ :comment, :rating ])
     end
 end

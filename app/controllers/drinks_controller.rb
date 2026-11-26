@@ -8,6 +8,7 @@ class DrinksController < ApplicationController
 
   # GET /drinks/1
   def show
+    @reviews = @drink.reviews.includes(:author)
   end
 
   # GET /drinks/new
