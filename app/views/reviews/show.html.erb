@@ -7,7 +7,7 @@
 
   <h1 class="font-bold text-4xl">Showing review</h1>
 
-  <%= render @review, show_link: false %>
+  <%= render @review%>
 
   <%= link_to "Edit this review", edit_drink_review_path(@drink, @review), class: "w-full sm:w-auto text-center rounded-md px-3.5 py-2.5 bg-gray-100 hover:bg-gray-50 inline-block font-medium" %>
   <%= link_to "Back to drink", drink_path(@drink), class: "w-full sm:w-auto text-center mt-2 sm:mt-0 sm:ml-2 rounded-md px-3.5 py-2.5 bg-gray-100 hover:bg-gray-50 inline-block font-medium" %>

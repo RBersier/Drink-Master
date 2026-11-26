@@ -16,9 +16,7 @@
     <strong class="font-medium">Author:</strong>
     <%= review.author.email_address.split("@", 2).first.capitalize %>
   </div>
-  <% if local_assigns.fetch(:show_link, true) %>
-    <div>
-      <%= link_to "Show review", drink_review_path(review.drink_id, review), class: "w-full sm:w-auto text-center rounded-md px-3.5 py-2.5 bg-gray-100 hover:bg-gray-50 inline-block font-medium" %>
-    </div>
-  <% end %>
+  <div>
+    <%= link_to "Show review", drink_review_path(review.drink_id, review), class: "w-full sm:w-auto text-center rounded-md px-3.5 py-2.5 bg-gray-100 hover:bg-gray-50 inline-block font-medium" %>
+  </div>
 </div>
