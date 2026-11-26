@@ -5,6 +5,7 @@ Rails.application.routes.draw do
   resources :passwords, param: :token
   resources :drinks do
     post :add_to_cart, on: :member
+    resources :reviews
   end
   # Define your application routes per the DSL in https://guides.rubyonrails.org/routing.html
 

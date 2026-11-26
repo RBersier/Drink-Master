@@ -1,0 +1,15 @@
+<div id="<%= dom_id review %>" class="w-full sm:w-auto my-5 space-y-5">
+  <div>
+    <strong class="font-medium">Comment:</strong>
+    <%= review.comment %>
+  </div>
+  <div>
+    <strong class="font-medium">Rating:</strong>
+    <% if review.rating.nil? %>
+      Not rated
+    <% else %>
+      <% rating = review.rating.clamp(0, 5) %>
+      <span role="img" aria-label="<%= rating %> out of 5 stars"><%= "★" * rating + "☆" * (5 - rating) %></span>
+    <% end %>
+  </div>
+</div>
