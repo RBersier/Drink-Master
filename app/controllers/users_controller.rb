@@ -15,7 +15,6 @@ class UsersController < ApplicationController
   end
 
   private
-    # Only allow a list of trusted parameters through.
     def user_params
       params.expect(user: [:email_address, :password, :password_confirmation])
     end
