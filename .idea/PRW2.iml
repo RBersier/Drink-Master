@@ -969,6 +969,38 @@
       </library>
     </orderEntry>
     <orderEntry type="module-library">
+      <library name="importmap-rails (v2.2.3) [path][gem]" type="rubylib">
+        <properties>
+          <option name="additionalInfo">
+            <AdditionalInfo>
+              <option name="authors" value="N/A" />
+              <option name="email" value="N/A" />
+              <option name="homepage" value="N/A" />
+              <option name="summary" value="N/A" />
+            </AdditionalInfo>
+          </option>
+          <option name="fromPath" value="true" />
+          <option name="name" value="importmap-rails" />
+          <option name="requirePaths">
+            <list>
+              <option value="lib" />
+            </list>
+          </option>
+          <option name="url" value="file://$MODULE_DIR$/.bundle/gems/ruby/3.3.0/gems/importmap-rails-2.2.3" />
+          <option name="version" value="2.2.3" />
+        </properties>
+        <CLASSES>
+          <root url="file://$MODULE_DIR$/.bundle/gems/ruby/3.3.0/gems/importmap-rails-2.2.3/app" />
+          <root url="file://$MODULE_DIR$/.bundle/gems/ruby/3.3.0/gems/importmap-rails-2.2.3/lib" />
+        </CLASSES>
+        <JAVADOC />
+        <SOURCES>
+          <root url="file://$MODULE_DIR$/.bundle/gems/ruby/3.3.0/gems/importmap-rails-2.2.3/app" />
+          <root url="file://$MODULE_DIR$/.bundle/gems/ruby/3.3.0/gems/importmap-rails-2.2.3/lib" />
+        </SOURCES>
+      </library>
+    </orderEntry>
+    <orderEntry type="module-library">
       <library name="io-console (v0.9.5) [path][gem]" type="rubylib">
         <properties>
           <option name="additionalInfo">

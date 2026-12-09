@@ -20,3 +20,5 @@
 !/app/assets/builds/.keep
 
 .ruby-version
+
+/snippets-evaluation/

@@ -2,7 +2,7 @@ class DrinksController < ApplicationController
   before_action :set_drink, only: %i[ show edit update destroy add_to_cart ]
 
   def index
-    @drinks = Drink.all
+    @drinks = Drink.with_attached_image
   end
 
   def show
@@ -50,6 +50,8 @@ class DrinksController < ApplicationController
     end
 
     def drink_params
-      params.expect(drink: [ :name, :barcode, :price, :volume ])
+      attributes = params.expect(drink: [ :name, :barcode, :price, :volume, :image ])
+      attributes.delete(:image) if attributes[:image].blank?
+      attributes
     end
 end
