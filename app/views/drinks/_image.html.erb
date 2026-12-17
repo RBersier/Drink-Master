@@ -1,0 +1,8 @@
+<% if drink.image.attached? %>
+  <%= image_tag drink.image, alt: drink.name, loading: "lazy", class: image_class %>
+<% else %>
+  <div class="<%= class_names(image_class, "flex flex-col items-center justify-center gap-2 text-sm text-gray-600") %>">
+    <span class="text-3xl" aria-hidden="true">🥤</span>
+    No image yet
+  </div>
+<% end %>

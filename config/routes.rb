@@ -1,9 +1,11 @@
 Rails.application.routes.draw do
+  resources :favorites, only: :index
   resource :cart, only: [:show, :destroy]
   resources :users, only: [:new, :create]
   resource :session
   resources :passwords, param: :token
   resources :drinks do
+    resource :favorite, only: %i[create destroy]
     post :add_to_cart, on: :member
     resources :reviews, except: :index
   end

@@ -1,33 +1,48 @@
 <% content_for :title, "Drinks" %>
 
-<div class="w-full">
+<section class="w-full" aria-labelledby="drinks-title">
+  <div class="mb-6 flex flex-wrap items-end justify-between gap-4 border-b border-gray-200 pb-5">
+    <div>
+      <h1 id="drinks-title" class="text-4xl font-bold text-gray-900">Drinks</h1>
+      <% if @drinks.any? %>
+        <p class="mt-2 text-sm text-gray-600"><%= pluralize(@drinks.size, "drink") %></p>
+      <% end %>
+    </div>
+    <%= link_to "New drink", new_drink_path, class: "rounded-md bg-blue-600 px-4 py-2.5 text-sm font-medium text-white hover:bg-blue-700" %>
+  </div>
+
   <% if notice.present? %>
-    <p class="py-2 px-3 bg-green-50 mb-5 text-green-500 font-medium rounded-md inline-block" id="notice"><%= notice %></p>
+    <p role="status" class="mb-5 rounded-md bg-green-50 px-4 py-2.5 text-sm font-medium text-green-800"><%= notice %></p>
   <% end %>
 
-  <div class="flex justify-between items-center">
-    <h1 class="font-bold text-4xl">Drinks</h1>
-    <div class="flex flex-wrap gap-2">
-      <%= link_to "Cart", cart_path, class: "rounded-md px-3.5 py-2.5 bg-gray-100 hover:bg-gray-50 font-medium" %>
-      <%= link_to "New drink", new_drink_path, class: "rounded-md px-3.5 py-2.5 bg-blue-600 hover:bg-blue-500 text-white block font-medium" %>
-    </div>
-  </div>
-
-  <div id="drinks" class="min-w-full divide-y divide-gray-200 space-y-5">
-    <% if @drinks.any? %>
+  <% if @drinks.any? %>
+    <ul id="drinks" class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4">
       <% @drinks.each do |drink| %>
-        <div class="flex flex-col sm:flex-row justify-between items-center pb-5 sm:pb-0">
-          <%= render drink %>
-          <div class="w-full sm:w-auto flex flex-col sm:flex-row sm:flex-wrap gap-2">
-            <%= button_to "Add to cart", add_to_cart_drink_path(drink), class: "w-full sm:w-auto rounded-md px-3.5 py-2.5 bg-blue-600 hover:bg-blue-500 text-white font-medium" %>
-            <%= link_to "Show", drink, class: "w-full sm:w-auto text-center rounded-md px-3.5 py-2.5 bg-gray-100 hover:bg-gray-50 inline-block font-medium" %>
-            <%= link_to "Edit", edit_drink_path(drink), class: "w-full sm:w-auto text-center rounded-md px-3.5 py-2.5 bg-gray-100 hover:bg-gray-50 inline-block font-medium" %>
-            <%= button_to "Destroy", drink, method: :delete, class: "w-full sm:w-auto rounded-md px-3.5 py-2.5 text-white bg-red-600 hover:bg-red-500 font-medium cursor-pointer", data: { turbo_confirm: "Are you sure?" } %>
+        <% favorited = @favorite_drink_ids.include?(drink.id) %>
+        <% favorite_label = favorited ? "Remove favorite" : "Add to favorites" %>
+        <% favorite_color = favorited ? "bg-yellow-400 hover:bg-yellow-500" : "bg-yellow-100 hover:bg-yellow-200" %>
+
+        <%= render layout: "drinks/card", locals: { drink: drink, show_barcode: true } do %>
+          <div class="flex flex-wrap items-center gap-2">
+            <%= button_to "Add to cart", add_to_cart_drink_path(drink), class: "cursor-pointer rounded-md bg-blue-600 px-3.5 py-2 text-sm font-medium text-white hover:bg-blue-700" %>
+            <%= button_to favorite_label, drink_favorite_path(drink),
+                  method: (favorited ? :delete : :post), params: { from: "catalog" },
+                  aria: { label: (favorited ? "Remove #{drink.name} from favorites" : "Add #{drink.name} to favorites") },
+                  class: class_names("cursor-pointer rounded-md px-3.5 py-2 text-sm font-medium text-yellow-950", favorite_color) %>
           </div>
-        </div>
+
+          <div class="flex flex-wrap items-center gap-x-4 gap-y-1 text-sm font-medium">
+            <%= link_to "View drink", drink_path(drink), class: "text-blue-700 hover:underline" %>
+            <%= link_to "Edit", edit_drink_path(drink), class: "text-gray-700 hover:underline" %>
+            <%= button_to "Destroy", drink, method: :delete, class: "cursor-pointer text-red-700 hover:underline", data: { turbo_confirm: "Are you sure?" } %>
+          </div>
+        <% end %>
       <% end %>
-    <% else %>
-      <p class="text-center my-10">No drinks found.</p>
-    <% end %>
-  </div>
-</div>
+    </ul>
+  <% else %>
+    <div class="rounded-xl border border-dashed border-gray-300 bg-gray-50 px-6 py-12 text-center">
+      <h2 class="text-xl font-semibold text-gray-900">No drinks yet</h2>
+      <p class="mt-2 text-sm text-gray-600">Add a drink to start the catalog.</p>
+    </div>
+  <% end %>
+</section>

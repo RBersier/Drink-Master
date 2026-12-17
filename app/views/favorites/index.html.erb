@@ -1,0 +1,40 @@
+<% content_for :title, "Favorites" %>
+
+<section class="w-full" aria-labelledby="favorites-title">
+  <div class="mb-6 flex flex-wrap items-end justify-between gap-4 border-b border-gray-200 pb-5">
+    <div>
+      <h1 id="favorites-title" class="text-4xl font-bold text-gray-900">Favorites</h1>
+      <% if @drinks.any? %>
+        <p class="mt-2 text-sm text-gray-600"><%= pluralize(@drinks.size, "saved drink") %></p>
+      <% end %>
+    </div>
+    <% if @drinks.any? %>
+      <%= link_to "Browse drinks", drinks_path, class: "rounded-md bg-gray-100 px-4 py-2.5 text-sm font-medium text-gray-900 hover:bg-gray-200" %>
+    <% end %>
+  </div>
+
+  <% if notice.present? %>
+    <p role="status" class="mb-5 rounded-md bg-green-50 px-4 py-2.5 text-sm font-medium text-green-800"><%= notice %></p>
+  <% end %>
+
+  <% if @drinks.any? %>
+    <ul id="favorite-drinks" class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4">
+      <% @drinks.each do |drink| %>
+        <%= render layout: "drinks/card", locals: { drink: drink, show_barcode: false } do %>
+          <div class="flex flex-wrap items-center gap-2">
+            <%= link_to "View drink", drink_path(drink), class: "rounded-md bg-blue-600 px-3.5 py-2 text-sm font-medium text-white hover:bg-blue-700" %>
+            <%= button_to "Remove", drink_favorite_path(drink), method: :delete, params: { from: "favorites" },
+                  aria: { label: "Remove #{drink.name} from favorites" },
+                  class: "cursor-pointer rounded-md bg-yellow-100 px-3.5 py-2 text-sm font-medium text-yellow-950 hover:bg-yellow-200" %>
+          </div>
+        <% end %>
+      <% end %>
+    </ul>
+  <% else %>
+    <div class="rounded-xl border border-dashed border-gray-300 bg-gray-50 px-6 py-12 text-center">
+      <h2 class="text-xl font-semibold text-gray-900">No favorites yet</h2>
+      <p class="mt-2 text-sm text-gray-600">Save a drink from its detail page to find it here.</p>
+      <%= link_to "Browse drinks", drinks_path, class: "mt-5 inline-block rounded-md bg-blue-600 px-4 py-2.5 text-sm font-medium text-white hover:bg-blue-700" %>
+    </div>
+  <% end %>
+</section>

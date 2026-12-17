@@ -2,10 +2,12 @@ class DrinksController < ApplicationController
   before_action :set_drink, only: %i[ show edit update destroy add_to_cart ]
 
   def index
-    @drinks = Drink.with_attached_image
+    @drinks = Drink.with_attached_image.load
+    @favorite_drink_ids = Current.user.drink_ids.to_set
   end
 
   def show
+    @favorited = Current.user.drinks.exists?(@drink.id)
     @reviews = @drink.reviews.includes(:author)
   end
 

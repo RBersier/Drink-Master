@@ -6,6 +6,8 @@ class Drink < ApplicationRecord
 
   has_many :cart_items, dependent: :destroy
   has_many :reviews
+  has_and_belongs_to_many :users
+
 
   validates :price, :name, :volume, :barcode, presence: true
   validates :price, numericality: {greater_than: 0}

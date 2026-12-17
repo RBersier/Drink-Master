@@ -1,13 +1,6 @@
 <div id="<%= dom_id drink %>" class="w-full sm:w-auto my-5 space-y-5">
   <div>
-    <% if drink.image.attached? %>
-      <%= image_tag drink.image, alt: drink.name, loading: "lazy", class: "size-40 max-w-full rounded-lg border border-gray-200 bg-gray-50 object-contain" %>
-    <% else %>
-      <div class="flex size-40 max-w-full flex-col items-center justify-center gap-2 rounded-lg border border-gray-200 bg-gray-50 text-sm text-gray-600">
-        <span class="text-3xl" aria-hidden="true">🥤</span>
-        No image yet
-      </div>
-    <% end %>
+    <%= render "drinks/image", drink: drink, image_class: "size-40 max-w-full rounded-lg border border-gray-200 bg-gray-50 object-contain" %>
   </div>
   <div>
     <strong class="block font-medium mb-1">Name:</strong>

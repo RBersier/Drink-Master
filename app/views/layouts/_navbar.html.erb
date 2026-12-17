@@ -1,0 +1,33 @@
+<% signed_in = authenticated? %>
+<% link_style = "rounded-md px-3 py-2 text-sm font-medium focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600" %>
+
+<header class="sticky top-0 z-10 border-b border-gray-200 bg-white">
+  <nav class="container mx-auto flex flex-wrap items-center justify-between gap-x-4 gap-y-2 px-5 py-3" aria-label="Main navigation">
+    <%= link_to "Drink Master", signed_in ? root_path : new_session_path,
+          class: "shrink-0 rounded-md text-lg font-bold text-gray-900 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-600" %>
+
+    <% if signed_in %>
+      <div class="order-last flex w-full flex-wrap items-center gap-1 sm:order-none sm:mr-auto sm:w-auto">
+        <% [
+          ["Drinks", drinks_path, %w[drinks reviews]],
+          ["Favorites", favorites_path, %w[favorites]],
+          ["Cart", cart_path, %w[carts]]
+        ].each do |label, path, controllers| %>
+          <% active = controllers.include?(controller_name) %>
+          <% current_page = current_page?(path) || (path == drinks_path && current_page?(root_path)) %>
+          <%= link_to label, path,
+                aria: { current: ("page" if current_page) },
+                class: class_names(link_style, "bg-blue-50 text-blue-700" => active, "text-gray-700 hover:bg-gray-100" => !active) %>
+        <% end %>
+      </div>
+
+      <%= button_to "Sign out", session_path, method: :delete, form_class: "shrink-0",
+            class: "#{link_style} cursor-pointer text-gray-700 hover:bg-gray-100" %>
+    <% else %>
+      <div class="flex flex-wrap items-center gap-1">
+        <%= link_to "Sign in", new_session_path, class: "#{link_style} text-gray-700 hover:bg-gray-100" %>
+        <%= link_to "Register", new_user_path, class: "#{link_style} bg-blue-600 text-white hover:bg-blue-700" %>
+      </div>
+    <% end %>
+  </nav>
+</header>
